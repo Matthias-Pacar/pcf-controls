@@ -1,0 +1,65 @@
+name: Build PCF Solutions
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.x"
+
+      - name: Set solution version
+        shell: pwsh
+        run: |
+          $solutionXmlPath = "PcfControls/src/Other/Solution.xml"
+          [xml]$xml = Get-Content $solutionXmlPath
+          $currentVersion = $xml.ImportExportXml.SolutionManifest.Version
+          $parts = $currentVersion.Split('.')
+          $newVersion = "$($parts[0]).$($parts[1]).${{ github.run_number }}.0"
+          $xml.ImportExportXml.SolutionManifest.Version = $newVersion
+          $xml.Save((Resolve-Path $solutionXmlPath))
+          Write-Host "Solution version set to $newVersion"
+          echo "SOLUTION_VERSION=$newVersion" >> $env:GITHUB_ENV
+
+      - name: Install npm dependencies - CollapsibleSection
+        working-directory: CollapsibleSection
+        run: npm ci
+
+      - name: Install npm dependencies - FieldValidation
+        working-directory: FieldValidation
+        run: npm ci
+
+      - name: Build unmanaged solution
+        run: dotnet build PcfControls/PcfControls.cdsproj --configuration Debug
+
+      - name: Build managed solution
+        run: dotnet build PcfControls/PcfControls.cdsproj --configuration Release
+
+      - name: Upload unmanaged solution
+        uses: actions/upload-artifact@v4
+        with:
+          name: PcfControls-unmanaged-${{ env.SOLUTION_VERSION }}
+          path: PcfControls/bin/Debug/PcfControls.zip
+
+      - name: Upload managed solution
+        uses: actions/upload-artifact@v4
+        with:
+          name: PcfControls-managed-${{ env.SOLUTION_VERSION }}
+          path: PcfControls/bin/Release/PcfControls.zip
