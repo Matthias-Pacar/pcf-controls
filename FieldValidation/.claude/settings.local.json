@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npm install:*)",
+      "Bash(ls node_modules/@fluentui/react-icons/lib/*.js)",
+      "Bash(node:*)",
+      "Bash(npm view:*)",
+      "Bash(find node_modules/@griffel -name *.d.ts)",
+      "Bash(grep -r borderStyle node_modules/@griffel/core/ --include=*.d.ts)",
+      "Bash(npm run:*)",
+      "Bash(find obj:*)"
+    ]
+  }
+}
