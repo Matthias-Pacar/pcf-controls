@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata" type="xsd:string" minOccurs="0" />
+          <xsd:element name="resheader" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+          <xsd:element name="assembly" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+          <xsd:element name="data" type="xsd:string" minOccurs="0" maxOccurs="unbounded" msdata:Locale="en-US" />
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:element>
+    <xsd:attributeGroup name="syncable">
+      <xsd:attribute name="name" type="xsd:string" use="required" />
+      <xsd:attribute name="type" type="xsd:string" />
+      <xsd:attribute name="mimetype" type="xsd:string" />
+      <xsd:attribute msdata:ColumnName="xml-preserve" name="xml:space" type="xsd:string" />
+      <xsd:attribute msdata:RelationName="metadata" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
+    </xsd:attributeGroup>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="FieldValidation" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Field Validation Control</value>
+  </data>
+  <data name="FieldValidation description" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Non-blocking field validation panel that shows which fields need to be filled in</value>
+  </data>
+  <data name="Bound_Field" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Bound Field</value>
+  </data>
+  <data name="Placeholder field for form placement" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Placeholder field for form placement</value>
+  </data>
+  <data name="Field_Config" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Field Configuration</value>
+  </data>
+  <data name="JSON array of field configurations" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>JSON array with field configurations: [{"field": "fieldname", "label": "Display Label"}]</value>
+  </data>
+  <data name="Show_Completed_Fields" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Show Completed Fields</value>
+  </data>
+  <data name="Show completed fields with strikethrough" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Show completed fields with strikethrough</value>
+  </data>
+  <data name="Panel_Title" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Panel Title</value>
+  </data>
+  <data name="Title for the field validation panel" type="System.Resources.ResXString, System.Windows.Forms">
+    <value>Title for the field validation panel</value>
+  </data>
+</root>
