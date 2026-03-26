@@ -11,6 +11,7 @@ import {
     ErrorCircle24Regular,
 } from "@fluentui/react-icons";
 import { useFieldValidationPanelStyles } from "./FieldValidationPanel.styles";
+import { getStrings } from "./strings";
 
 export interface FieldConfig {
     field: string;
@@ -26,14 +27,17 @@ export interface ValidationResult {
 export interface IFieldValidationPanelProps {
     validationResults: ValidationResult[];
     showCompletedFields: boolean;
+    languageId?: number;
     isDarkMode?: boolean;
 }
 
 const FieldValidationPanelInner: React.FC<IFieldValidationPanelProps> = ({
     validationResults,
     showCompletedFields,
+    languageId,
 }) => {
     const styles = useFieldValidationPanelStyles();
+    const strings = getStrings(languageId);
 
     const incompleteFields = validationResults.filter(
         (r) => !r.isComplete
@@ -56,7 +60,7 @@ const FieldValidationPanelInner: React.FC<IFieldValidationPanelProps> = ({
                         className={styles.iconSuccess}
                     />
                     <span className={styles.successText}>
-                        All fields complete
+                        {strings.allFieldsComplete}
                     </span>
                 </div>
             </div>
@@ -74,9 +78,7 @@ const FieldValidationPanelInner: React.FC<IFieldValidationPanelProps> = ({
                     className={styles.iconWarning}
                 />
                 <span className={styles.headerText}>
-                    {incompleteFields.length} field
-                    {incompleteFields.length !== 1 ? "s" : ""} to
-                    complete
+                    {strings.fieldsToComplete(incompleteFields.length)}
                 </span>
             </div>
 
