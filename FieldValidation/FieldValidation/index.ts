@@ -91,7 +91,7 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
 
             const value = attribute.getValue();
             const isComplete = value !== null && value !== undefined && value !== "";
-            const label = config.label || attribute.getDisplayName?.() || config.field;
+            const label = config.label ?? attribute.getDisplayName?.() ?? config.field;
 
             results.push({
                 field: config.field,
