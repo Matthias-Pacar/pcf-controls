@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CollapsibleSection" xml:space="preserve">
+    <value>Collapsible Section</value>
+    <comment>Display name for the control</comment>
+  </data>
+  <data name="CollapsibleSection_Desc" xml:space="preserve">
+    <value>A collapsible section header that shows/hides sibling fields in the same form section when clicked.</value>
+    <comment>Description for the control</comment>
+  </data>
+  <data name="BoundField" xml:space="preserve">
+    <value>Bound Field</value>
+    <comment>Display name for bound field property</comment>
+  </data>
+  <data name="BoundField_Desc" xml:space="preserve">
+    <value>A text field to bind the control to (required for form placement, value not used).</value>
+    <comment>Description for bound field property</comment>
+  </data>
+  <data name="SectionLabel" xml:space="preserve">
+    <value>Section Label</value>
+    <comment>Display name for section label property</comment>
+  </data>
+  <data name="SectionLabel_Desc" xml:space="preserve">
+    <value>The text displayed in the collapsible section header.</value>
+    <comment>Description for section label property</comment>
+  </data>
+  <data name="SectionName" xml:space="preserve">
+    <value>Section Name</value>
+    <comment>Display name for section name property</comment>
+  </data>
+  <data name="SectionName_Desc" xml:space="preserve">
+    <value>The name of the form section this control lives in (find it in the form editor section properties). All other fields in this section will be toggled.</value>
+    <comment>Description for section name property</comment>
+  </data>
+  <data name="DefaultExpanded" xml:space="preserve">
+    <value>Default Expanded</value>
+    <comment>Display name for default expanded property</comment>
+  </data>
+  <data name="DefaultExpanded_Desc" xml:space="preserve">
+    <value>Whether the section starts expanded (Yes) or collapsed (No). Default is Yes.</value>
+    <comment>Description for default expanded property</comment>
+  </data>
+</root>

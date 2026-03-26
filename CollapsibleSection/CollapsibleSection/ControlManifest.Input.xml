@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="Pacar.PcfControls" constructor="CollapsibleSection" version="0.0.4" display-name-key="CollapsibleSection" description-key="CollapsibleSection_Desc" control-type="virtual">
+    <external-service-usage enabled="false" />
+
+    <!-- Bound field required for form placement (value not used by control) -->
+    <property name="boundField" display-name-key="BoundField" description-key="BoundField_Desc" of-type="SingleLine.Text" usage="bound" required="true" />
+
+    <!-- Section header label text -->
+    <property name="sectionLabel" display-name-key="SectionLabel" description-key="SectionLabel_Desc" of-type="SingleLine.Text" usage="input" required="true" default-value="Section" />
+
+    <!-- Name of the form section this control lives in (from form editor section properties) -->
+    <property name="sectionName" display-name-key="SectionName" description-key="SectionName_Desc" of-type="SingleLine.Text" usage="input" required="true" default-value="" />
+
+    <!-- Whether the section starts expanded (true) or collapsed (false) -->
+    <property name="defaultExpanded" display-name-key="DefaultExpanded" description-key="DefaultExpanded_Desc" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.0" />
+      <resx path="strings/CollapsibleSection.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
