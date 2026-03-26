@@ -4,6 +4,7 @@
 
 export interface XrmAttribute {
     getValue: () => unknown;
+    getDisplayName?: () => string;
 }
 
 export interface XrmFormContext {
@@ -42,6 +43,7 @@ export interface XrmApp {
 export interface XrmGlobalObject {
     Page: {
         data: XrmData;
+        getAttribute?: (name: string) => XrmAttribute | null;
     };
     App: XrmApp;
 }

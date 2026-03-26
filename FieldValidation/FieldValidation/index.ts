@@ -78,7 +78,7 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
         }
     }
 
-    private getValidationResults(formContext: { getAttribute: (name: string) => { getValue: () => unknown } | null }): ValidationResult[] {
+    private getValidationResults(formContext: { getAttribute: (name: string) => { getValue: () => unknown; getDisplayName?: () => string } | null }): ValidationResult[] {
         const results: ValidationResult[] = [];
 
         for (const config of this.fieldConfig) {
@@ -91,10 +91,11 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
 
             const value = attribute.getValue();
             const isComplete = value !== null && value !== undefined && value !== "";
+            const label = config.label || attribute.getDisplayName?.() || config.field;
 
             results.push({
                 field: config.field,
-                label: config.label,
+                label,
                 isComplete,
             });
         }
