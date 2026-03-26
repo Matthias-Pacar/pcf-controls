@@ -17,7 +17,6 @@ export class CollapsibleSection
     private setControlState: (
         state: ComponentFramework.Dictionary
     ) => boolean;
-    private boundFieldName: string | null = null;
 
     constructor() {
         // Empty
@@ -33,8 +32,6 @@ export class CollapsibleSection
         this.setControlState = context.mode.setControlState.bind(
             context.mode
         );
-
-        this.boundFieldName = this.resolveBoundFieldName();
 
         // Restore persisted state
         if (state && state[EXPANDED_STATE_KEY] !== undefined) {
@@ -112,7 +109,7 @@ export class CollapsibleSection
             return;
         }
 
-        const boundName = this.boundFieldName;
+        const boundName = this.resolveBoundFieldName();
 
         try {
             xrm.Page.ui.tabs.forEach((tab) => {
@@ -121,15 +118,18 @@ export class CollapsibleSection
                     return;
                 }
 
+                // Hide/show all controls in the section
                 section.controls.forEach((control) => {
-                    if (
-                        boundName &&
-                        control.getName() === boundName
-                    ) {
-                        return;
-                    }
                     control.setVisible(this.isExpanded);
                 });
+
+                // Always keep our own bound field visible so the header remains accessible
+                if (boundName) {
+                    const ownControl = section.controls.get(boundName);
+                    if (ownControl) {
+                        ownControl.setVisible(true);
+                    }
+                }
             });
         } catch (error) {
             console.warn(
