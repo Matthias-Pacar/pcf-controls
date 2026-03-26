@@ -2,6 +2,7 @@ import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import { FieldValidationPanel, FieldConfig, ValidationResult } from "./FieldValidationPanel";
 import * as React from "react";
 import { XrmSaveEventContext } from "./XrmTypes";
+import { getStrings } from "./strings";
 
 export class FieldValidation implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -10,6 +11,7 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
     private saveNotificationId: string | null = null;
     private onSaveHandler: ((context: XrmSaveEventContext) => void) | null = null;
     private showCompletedFields = false;
+    private languageId: number | undefined;
 
     constructor() {
         // Empty
@@ -28,6 +30,7 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.parseFieldConfig(context);
         this.showCompletedFields = context.parameters.showCompletedFields?.raw ?? false;
+        this.languageId = context.userSettings.languageId;
 
         // Evaluate field values on every render so the panel reflects current state
         if (typeof window !== "undefined" && window.Xrm?.Page) {
@@ -38,6 +41,7 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
         return React.createElement(FieldValidationPanel, {
             validationResults: this.validationResults,
             showCompletedFields: this.showCompletedFields,
+            languageId: this.languageId,
         });
     }
 
@@ -128,8 +132,9 @@ export class FieldValidation implements ComponentFramework.ReactControl<IInputs,
 
             // Show notification if there are incomplete fields
             if (incompleteFields.length > 0) {
+                const strings = getStrings(this.languageId);
                 const fieldNames = incompleteFields.map((field) => `• ${field.label}`).join("\n");
-                const message = `The following fields still need to be completed:\n${fieldNames}`;
+                const message = `${strings.fieldsStillNeeded}\n${fieldNames}`;
 
                 window.Xrm.App.addGlobalNotification({
                     type: 2,

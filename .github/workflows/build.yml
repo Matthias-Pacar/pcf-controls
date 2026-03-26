@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -55,14 +55,17 @@ jobs:
       - name: Build managed solution
         run: dotnet build PcfControls/PcfControls.cdsproj --configuration Release
 
-      - name: Upload unmanaged solution
-        uses: actions/upload-artifact@v4
-        with:
-          name: PcfControls-unmanaged-${{ env.SOLUTION_VERSION }}
-          path: PcfControls/bin/Debug/PcfControls.zip
+      - name: Rename solution zips
+        shell: pwsh
+        run: |
+          Copy-Item "PcfControls/bin/Debug/PcfControls.zip" "PcfControls-unmanaged-${{ env.SOLUTION_VERSION }}.zip"
+          Copy-Item "PcfControls/bin/Release/PcfControls.zip" "PcfControls-managed-${{ env.SOLUTION_VERSION }}.zip"
 
-      - name: Upload managed solution
-        uses: actions/upload-artifact@v4
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: PcfControls-managed-${{ env.SOLUTION_VERSION }}
-          path: PcfControls/bin/Release/PcfControls.zip
+          tag_name: v${{ env.SOLUTION_VERSION }}
+          name: PcfControls v${{ env.SOLUTION_VERSION }}
+          files: |
+            PcfControls-unmanaged-${{ env.SOLUTION_VERSION }}.zip
+            PcfControls-managed-${{ env.SOLUTION_VERSION }}.zip
