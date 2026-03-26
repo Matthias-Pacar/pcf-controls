@@ -6,7 +6,7 @@
     <!-- Bound field for form placement -->
     <property name="boundField" display-name-key="Bound_Field" description-key="Placeholder field for form placement" of-type="SingleLine.Text" usage="bound" required="true" />
     <!-- JSON configuration for fields to validate -->
-    <property name="fieldConfig" display-name-key="Field_Config" description-key="JSON array of field configurations" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="fieldConfig" display-name-key="Required_Fields" description-key="JSON array of required fields" of-type="Multiple" usage="input" required="true" />
     <!-- Option to show completed fields -->
     <property name="showCompletedFields" display-name-key="Show_Completed_Fields" description-key="Show completed fields with strikethrough" of-type="TwoOptions" usage="input" required="false" />
     <!-- Custom panel title -->
@@ -14,7 +14,7 @@
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />
-      <platform-library name="Fluent" version="9.68.0" />
+      <platform-library name="Fluent" version="9.46.0" />
       <resx path="strings/FieldValidation.1033.resx" version="1.0.0" />
     </resources>
   </control>

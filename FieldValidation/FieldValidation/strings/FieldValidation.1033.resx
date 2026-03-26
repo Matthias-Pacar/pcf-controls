@@ -1,24 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <xsd:schema id="root" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata" type="xsd:string" minOccurs="0" />
-          <xsd:element name="resheader" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element name="assembly" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element name="data" type="xsd:string" minOccurs="0" maxOccurs="unbounded" msdata:Locale="en-US" />
-        </xsd:complexType>
-      </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
     </xsd:element>
-    <xsd:attributeGroup name="syncable">
-      <xsd:attribute name="name" type="xsd:string" use="required" />
-      <xsd:attribute name="type" type="xsd:string" />
-      <xsd:attribute name="mimetype" type="xsd:string" />
-      <xsd:attribute msdata:ColumnName="xml-preserve" name="xml:space" type="xsd:string" />
-      <xsd:attribute msdata:RelationName="metadata" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
-    </xsd:attributeGroup>
   </xsd:schema>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -32,35 +38,34 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="FieldValidation" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="FieldValidation" xml:space="preserve">
     <value>Field Validation Control</value>
   </data>
-  <data name="FieldValidation description" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="FieldValidation description" xml:space="preserve">
     <value>Non-blocking field validation panel that shows which fields need to be filled in</value>
   </data>
-  <data name="Bound_Field" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="Bound_Field" xml:space="preserve">
     <value>Bound Field</value>
   </data>
-  <data name="Placeholder field for form placement" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="Placeholder field for form placement" xml:space="preserve">
     <value>Placeholder field for form placement</value>
   </data>
-  <data name="Field_Config" type="System.Resources.ResXString, System.Windows.Forms">
-    <value>Field Configuration</value>
+  <data name="Required_Fields" xml:space="preserve">
+    <value>Required Fields</value>
   </data>
-  <data name="JSON array of field configurations" type="System.Resources.ResXString, System.Windows.Forms">
-    <value>JSON array with field configurations: [{"field": "fieldname", "label": "Display Label"}]</value>
+  <data name="JSON array of required fields" xml:space="preserve">
+    <value>JSON array of required fields: [{"field": "fieldname", "label": "Display Label"}]</value>
   </data>
-  <data name="Show_Completed_Fields" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="Show_Completed_Fields" xml:space="preserve">
     <value>Show Completed Fields</value>
   </data>
-  <data name="Show completed fields with strikethrough" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="Show completed fields with strikethrough" xml:space="preserve">
     <value>Show completed fields with strikethrough</value>
   </data>
-  <data name="Panel_Title" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="Panel_Title" xml:space="preserve">
     <value>Panel Title</value>
   </data>
-  <data name="Title for the field validation panel" type="System.Resources.ResXString, System.Windows.Forms">
+  <data name="Title for the field validation panel" xml:space="preserve">
     <value>Title for the field validation panel</value>
   </data>
 </root>

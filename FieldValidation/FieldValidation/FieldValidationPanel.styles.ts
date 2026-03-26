@@ -16,7 +16,10 @@ export const useFieldValidationPanelStyles = makeStyles({
         borderRightWidth: "0",
         borderBottomWidth: "0",
         borderLeftWidth: "4px",
-        borderStyle: "solid",
+        borderTopStyle: "solid",
+        borderRightStyle: "solid",
+        borderBottomStyle: "solid",
+        borderLeftStyle: "solid",
     },
 
     // Warning state: amber/orange left border

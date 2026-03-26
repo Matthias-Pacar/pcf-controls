@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@fluentui/react-components": "^9.46.0",
-    "@fluentui/react-icons": "^2.0.226",
+    "@fluentui/react-icons": "2.0.226",
     "react": "16.14.0",
     "react-dom": "16.14.0"
   },

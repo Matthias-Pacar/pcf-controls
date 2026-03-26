@@ -1,14 +1,18 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 /**
- * Type declarations for Xrm API access
+ * Type declarations for Xrm API access via executionContext.getFormContext()
  */
 
 export interface XrmAttribute {
     getValue: () => unknown;
 }
 
+export interface XrmFormContext {
+    getAttribute: (name: string) => XrmAttribute | null;
+    data: XrmData;
+}
+
 export interface XrmSaveEventContext {
+    getFormContext: () => XrmFormContext;
     getEventArgs: () => {
         preventDefault: () => void;
     };
@@ -35,13 +39,10 @@ export interface XrmApp {
     clearGlobalNotification: (id: string) => Promise<void>;
 }
 
-export interface XrmPage {
-    getAttribute: (name: string) => XrmAttribute | null;
-    data: XrmData;
-}
-
 export interface XrmGlobalObject {
-    Page: XrmPage;
+    Page: {
+        data: XrmData;
+    };
     App: XrmApp;
 }
 
