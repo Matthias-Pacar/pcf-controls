@@ -43,7 +43,7 @@ export interface XrmApp {
 export interface XrmGlobalObject {
     Page: {
         data: XrmData;
-        getAttribute?: (name: string) => XrmAttribute | null;
+        getAttribute: (name: string) => XrmAttribute | null;
     };
     App: XrmApp;
 }
